@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { getCategories, getRecipes } from '../api/recipes.js'
 import CategoryFilter from '../components/recipes/CategoryFilter.jsx'
 import RecipeList from '../components/recipes/RecipeList.jsx'
@@ -7,6 +7,7 @@ import SortSelect from '../components/recipes/SortSelect.jsx'
 import EmptyState from '../components/ui/EmptyState.jsx'
 import ErrorMessage from '../components/ui/ErrorMessage.jsx'
 import Loader from '../components/ui/Loader.jsx'
+import { useDebounce } from '../hooks/useDebounce.js'
 import { useFetch } from '../hooks/useFetch.js'
 import { sortRecipes } from '../utils/sortRecipes.js'
 import styles from './RecipesPage.module.css'
@@ -16,14 +17,21 @@ export default function RecipesPage() {
   const [category, setCategory] = useState('')
   const [order, setOrder] = useState('default')
 
+  // The request is sent after the user stops typing, not on every letter.
+  const query = useDebounce(search.trim(), 400)
+
   const categories = useFetch(getCategories)
 
   // A new function is created only when the query changes, so useFetch loads again.
   const fetchRecipes = useCallback(
-    (signal) => getRecipes({ search: search.trim(), category }, signal),
-    [search, category],
+    (signal) => getRecipes({ search: query, category }, signal),
+    [query, category],
   )
   const { data, loading, error, reload } = useFetch(fetchRecipes)
+
+  // Sort again only when the data or the order changes. The same array also
+  // lets the memoised RecipeList skip rendering while the user is typing.
+  const recipes = useMemo(() => sortRecipes(data ?? [], order), [data, order])
 
   return (
     <>
@@ -47,7 +55,7 @@ export default function RecipesPage() {
       {loading && <Loader />}
       {error && <ErrorMessage message="Could not load recipes." onRetry={reload} />}
       {data?.length === 0 && <EmptyState>No recipes found.</EmptyState>}
-      {data?.length > 0 && <RecipeList recipes={sortRecipes(data, order)} />}
+      {recipes.length > 0 && <RecipeList recipes={recipes} />}
     </>
   )
 }

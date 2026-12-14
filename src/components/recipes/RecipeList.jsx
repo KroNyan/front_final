@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import RecipeCard from './RecipeCard.jsx'
 import styles from './RecipeList.module.css'
 
-export default function RecipeList({ recipes }) {
+function RecipeList({ recipes }) {
   return (
     <ul className={styles.grid}>
       {recipes.map((recipe) => (
@@ -12,3 +13,6 @@ export default function RecipeList({ recipes }) {
     </ul>
   )
 }
+
+// The list is redrawn only when it gets a different array.
+export default memo(RecipeList)

@@ -62,8 +62,8 @@ export default function RecipeDetailsPage() {
 
         <Tabs.Panel value="ingredients">
           <ul className={styles.ingredients}>
-            {recipe.ingredients.map((item) => (
-              <li key={item.name}>
+            {recipe.ingredients.map((item, index) => (
+              <li key={`${item.name}-${index}`}>
                 {item.measure} {item.name}
               </li>
             ))}

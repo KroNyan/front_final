@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import styles from './Layout.module.css'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const LINKS = [
   { to: '/', label: 'Home' },
@@ -27,6 +28,7 @@ export default function Layout() {
             ))}
           </ul>
         </nav>
+        <ThemeToggle />
       </header>
       <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />

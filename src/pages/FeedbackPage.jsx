@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { isFormValid, validateForm } from '../utils/validation.js'
 import styles from './FeedbackPage.module.css'
 
@@ -63,7 +63,7 @@ export default function FeedbackPage() {
             aria-invalid={errorFor('name') !== ''}
             aria-describedby="feedback-name-error"
           />
-          <p id="feedback-name-error" className={styles.error}>
+          <p id="feedback-name-error" className={styles.error} aria-live="polite">
             {errorFor('name')}
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function FeedbackPage() {
             aria-invalid={errorFor('email') !== ''}
             aria-describedby="feedback-email-error"
           />
-          <p id="feedback-email-error" className={styles.error}>
+          <p id="feedback-email-error" className={styles.error} aria-live="polite">
             {errorFor('email')}
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function FeedbackPage() {
             aria-invalid={errorFor('message') !== ''}
             aria-describedby="feedback-message-error"
           />
-          <p id="feedback-message-error" className={styles.error}>
+          <p id="feedback-message-error" className={styles.error} aria-live="polite">
             {errorFor('message')}
           </p>
         </div>

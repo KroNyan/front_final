@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import FavouriteButton from '../favourites/FavouriteButton.jsx'
 import styles from './RecipeCard.module.css'
 
 export default function RecipeCard({ recipe }) {
@@ -10,6 +11,7 @@ export default function RecipeCard({ recipe }) {
         <h2 className={styles.title}>
           <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
         </h2>
+        <FavouriteButton recipe={recipe} />
       </div>
     </article>
   )

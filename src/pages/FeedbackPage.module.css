@@ -25,22 +25,22 @@
 
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
-  border-color: #b91c1c;
+  border-color: var(--color-error);
 }
 
 .error {
   min-height: 1.5rem;
   margin: 0;
-  color: #b91c1c;
+  color: var(--color-error);
   font-size: 0.9rem;
 }
 
 .success {
   padding: 0.75rem 1rem;
-  border: 1px solid #166534;
+  border: 1px solid var(--color-success);
   border-radius: 6px;
-  background: #f0fdf4;
-  color: #166534;
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }
 
 .button {
@@ -49,11 +49,11 @@
   border: none;
   border-radius: 6px;
   background: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-accent);
   cursor: pointer;
 }
 
 .button:disabled {
-  background: #6b6358;
+  background: var(--color-disabled);
   cursor: not-allowed;
 }

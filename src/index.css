@@ -5,11 +5,34 @@
   --color-muted: #5c544a;
   --color-accent: #9a3412;
   --color-border: #d8d2c8;
+  --color-on-accent: #ffffff;
+  --color-error: #b91c1c;
+  --color-success: #166534;
+  --color-success-bg: #f0fdf4;
+  --color-disabled: #6b6358;
+
+  color-scheme: light;
 
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #17140f;
+  --color-surface: #221e18;
+  --color-text: #f3efe8;
+  --color-muted: #c3baad;
+  --color-accent: #fdba74;
+  --color-border: #4a4338;
+  --color-on-accent: #1f1b16;
+  --color-error: #fca5a5;
+  --color-success: #86efac;
+  --color-success-bg: #10281a;
+  --color-disabled: #a89f92;
+
+  color-scheme: dark;
 }
 
 *,

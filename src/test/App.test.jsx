@@ -20,6 +20,7 @@ describe('App navigation', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Favourites' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Favourites' })).toBeInTheDocument()
+    // The page is lazy, so the test waits for it.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Favourites' })).toBeInTheDocument()
   })
 })

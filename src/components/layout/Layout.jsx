@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import Loader from '../ui/Loader.jsx'
 import styles from './Layout.module.css'
 import ThemeToggle from './ThemeToggle.jsx'
 
@@ -31,7 +33,10 @@ export default function Layout() {
         <ThemeToggle />
       </header>
       <main id="main" className={styles.main} tabIndex={-1}>
-        <Outlet />
+        {/* The header stays visible while a page is loading. */}
+        <Suspense fallback={<Loader />}>
+          <Outlet />
+        </Suspense>
       </main>
     </>
   )

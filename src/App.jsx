@@ -1,11 +1,14 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
-import RecipesPage from './pages/RecipesPage.jsx'
-import RecipeDetailsPage from './pages/RecipeDetailsPage.jsx'
-import FavouritesPage from './pages/FavouritesPage.jsx'
-import FeedbackPage from './pages/FeedbackPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
+
+// These pages are downloaded only when the user opens them.
+const RecipesPage = lazy(() => import('./pages/RecipesPage.jsx'))
+const RecipeDetailsPage = lazy(() => import('./pages/RecipeDetailsPage.jsx'))
+const FavouritesPage = lazy(() => import('./pages/FavouritesPage.jsx'))
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
 export default function App() {
   return (

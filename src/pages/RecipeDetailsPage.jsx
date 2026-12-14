@@ -4,6 +4,7 @@ import { getRecipeById } from '../api/recipes.js'
 import FavouriteButton from '../components/favourites/FavouriteButton.jsx'
 import EmptyState from '../components/ui/EmptyState.jsx'
 import ErrorMessage from '../components/ui/ErrorMessage.jsx'
+import Tabs from '../components/tabs/Tabs.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import { useFetch } from '../hooks/useFetch.js'
 import styles from './RecipeDetailsPage.module.css'
@@ -53,19 +54,28 @@ export default function RecipeDetailsPage() {
         </div>
       </div>
 
-      <h2>Ingredients</h2>
-      <ul className={styles.ingredients}>
-        {recipe.ingredients.map((item) => (
-          <li key={item.name}>
-            {item.measure} {item.name}
-          </li>
-        ))}
-      </ul>
+      <Tabs defaultValue="ingredients">
+        <Tabs.List label="Recipe details">
+          <Tabs.Tab value="ingredients">Ingredients</Tabs.Tab>
+          <Tabs.Tab value="preparation">Preparation</Tabs.Tab>
+        </Tabs.List>
 
-      <h2>Preparation</h2>
-      {steps.map((step, index) => (
-        <p key={index}>{step}</p>
-      ))}
+        <Tabs.Panel value="ingredients">
+          <ul className={styles.ingredients}>
+            {recipe.ingredients.map((item) => (
+              <li key={item.name}>
+                {item.measure} {item.name}
+              </li>
+            ))}
+          </ul>
+        </Tabs.Panel>
+
+        <Tabs.Panel value="preparation">
+          {steps.map((step, index) => (
+            <p key={index}>{step}</p>
+          ))}
+        </Tabs.Panel>
+      </Tabs>
     </article>
   )
 }

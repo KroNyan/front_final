@@ -5,7 +5,7 @@ filter them by category, read ingredients and preparation steps, and save favour
 
 Final project for SFT6311 Front-end Development.
 
-**Live demo:** not deployed yet, run it locally with `npm install` and `npm start`.
+**Live demo:** https://front-final-recipe.vercel.app
 
 ## Screenshots
 

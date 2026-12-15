@@ -61,7 +61,7 @@ AI coding assistants (Claude Code and Antigravity) were used while writing this 
 
 ## Who did what
 
-| Requirement | Kristian | Kaisar |
+| Requirement | Aibar | Kaisar |
 |---|---|---|
 | F1 Components | layout, recipe list, controls | favourite button, tabs |
 | F2 useState: search, filter, sorting, favourites | search, filter, sorting | favourites |

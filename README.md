@@ -57,7 +57,7 @@ Then open http://localhost:5173.
   loaded from images.unsplash.com
 - Data: [TheMealDB](https://www.themealdb.com/api.php) public API with the free test key `1`
 
-AI coding assistants (Claude Code and Antigravity) were used while writing this project.
+AI coding assistants were used while writing this project.
 
 ## Who did what
 

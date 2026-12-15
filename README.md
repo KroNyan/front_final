@@ -51,6 +51,10 @@ Then open http://localhost:5173.
 - Vitest, React Testing Library, user-event, jest-dom, jsdom
 - ESLint
 - Styling: CSS Modules
+- Kitchen timer: the `useTimer` hook from
+  [react-timer-hook](https://github.com/amrlabib/react-timer-hook) (ISC license)
+- Home page photo: [@mvdheuvel on Unsplash](https://unsplash.com/photos/person-slicing-green-vegetable-in-front-of-round-ceramic-plates-with-assorted-sliced-vegetables-during-daytime-EzH46XCDQRY),
+  loaded from images.unsplash.com
 - Data: [TheMealDB](https://www.themealdb.com/api.php) public API with the free test key `1`
 
 AI coding assistants (Claude Code and Antigravity) were used while writing this project.

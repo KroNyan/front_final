@@ -11,6 +11,10 @@
   --color-success-bg: #f0fdf4;
   --color-disabled: #6b6358;
 
+  --color-glow-warm: #ffdfc2;
+  --color-glow-berry: #fbd5e8;
+  --color-glow-herb: #d3f2dc;
+
   color-scheme: light;
 
   font-family: system-ui, sans-serif;
@@ -32,6 +36,10 @@
   --color-success-bg: #10281a;
   --color-disabled: #a89f92;
 
+  --color-glow-warm: #46230f;
+  --color-glow-berry: #3d1530;
+  --color-glow-herb: #10331f;
+
   color-scheme: dark;
 }
 
@@ -41,8 +49,15 @@
   box-sizing: border-box;
 }
 
+/* Three soft colour spots on top of the page colour. */
 body {
+  min-height: 100vh;
   margin: 0;
+  background:
+    radial-gradient(circle at 0% 10%, var(--color-glow-warm), transparent 45%),
+    radial-gradient(circle at 100% 35%, var(--color-glow-berry), transparent 45%),
+    radial-gradient(circle at 25% 100%, var(--color-glow-herb), transparent 50%);
+  background-attachment: fixed;
 }
 
 img {

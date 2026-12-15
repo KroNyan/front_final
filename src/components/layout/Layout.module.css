@@ -34,6 +34,12 @@
   list-style: none;
 }
 
+/* At least 24px high, so the links are easy to tap. */
+.link {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
 .link:global(.active) {
   font-weight: 700;
   text-decoration-thickness: 3px;
